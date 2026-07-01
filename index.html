@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авиасейлс — дешёвые авиабилеты</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.airline-logo{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:12px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;vertical-align:4px;box-shadow:0 0 0 4px #f1f3f6}</style>
+</head>
+<body>
+  <section class="hero">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Авиасейлс"><span class="brand-mark">⌁</span><span>авиасейлс</span></a>
+      <nav class="header-nav" aria-label="Сервисы">
+        <a href="#profile">● <span>Профиль</span></a><a href="#journal">Журнал</a><a href="#support">? <span>Поддержка</span></a><button type="button" id="currency">◎ RUB</button>
+      </nav>
+    </header>
+
+    <main class="hero-content">
+      <h1>Тут покупают дешёвые авиабилеты</h1>
+      <div class="hint">🏝️ Отели без наценок и со скидками тут <button aria-label="Закрыть">×</button></div>
+      <nav class="product-tabs" aria-label="Разделы">
+        <button class="tab active" data-tab="flights"><b>✈</b><span>Авиабилеты</span></button>
+        <button class="tab" data-tab="hotels"><b>▰</b><span>Отели</span></button>
+        <button class="tab" data-tab="ideas"><b>◉</b><span>Впечатления</span></button>
+        <button class="tab" data-tab="saved"><b>♥</b><span>Избранное</span></button>
+        <button class="tab business" data-tab="business"><b>▣</b><span>Командировки ↗</span></button>
+      </nav>
+
+      <form class="search-form" id="flightForm">
+        <label class="field origin"><span>Откуда</span><input id="from" value="Алматы" autocomplete="off"><small>ALA</small></label>
+        <button class="swap" type="button" id="swap" aria-label="Поменять города">⇄</button>
+        <label class="field destination"><span>Куда</span><input id="to" placeholder="Куда" autocomplete="off"></label>
+        <button class="date-field" type="button" data-date="departure"><span>Когда</span><b>▣</b></button>
+        <button class="date-field return" type="button" data-date="return"><span>Обратно</span></button>
+        <button class="passengers" type="button" id="passengers"><span id="passengerCount">1 пассажир</span><small>Эконом</small><b>⌄</b></button>
+        <button class="search-button" type="submit">Найти билеты</button>
+      </form>
+      <div class="search-meta"><button type="button">♧ Составить сложный маршрут</button><label><input type="checkbox" checked> Открыть Островок! в новой вкладке</label></div>
+    </main>
+  </section>
+
+  <section class="content">
+    <div class="promo-grid">
+      <article class="promo hot"><div><h2>Горячие<br>билеты</h2><p>Скоро разберут!</p></div><span class="flame">♨</span><button>Смотреть цены</button></article>
+      <article class="promo europe"><span class="mini-brand">ПСЖР · от Авиасейлс</span><h2>Европа без визы:<br>куда полететь<br>в 2026</h2><span class="plane">✈</span><button>Читать журнал</button></article>
+    </div>
+
+    <section class="popular">
+      <div class="section-title"><div><p>Куда можно улететь</p><h2>Популярные направления</h2></div><button>Все направления →</button></div>
+      <div class="city-grid">
+        <article><div class="city-art sri">🌴</div><h3>Коломбо</h3><p>Шри-Ланка</p><b>от 126 400 ₸</b></article>
+        <article><div class="city-art maldives">🏝️</div><h3>Мале</h3><p>Мальдивы</p><b>от 142 900 ₸</b></article>
+        <article><div class="city-art tashkent">🕌</div><h3>Ташкент</h3><p>Узбекистан</p><b>от 54 100 ₸</b></article>
+        <article><div class="city-art bangkok">🌇</div><h3>Бангкок</h3><p>Таиланд</p><b>от 119 700 ₸</b></article>
+      </div>
+    </section>
+
+    <section class="ticket-feed" aria-labelledby="feedTitle">
+      <div class="feed-heading">
+        <div><p>Лента выгодных предложений</p><h2 id="feedTitle">Билеты, которые могут понравиться</h2></div>
+        <span>Обновляется на лету</span>
+      </div>
+      <div class="ticket-list" id="ticketList"></div>
+      <div class="feed-loader" id="feedLoader" aria-live="polite"><i></i><i></i><i></i><span>Ищем ещё варианты</span></div>
+      <div id="feedSentinel" aria-hidden="true"></div>
+    </section>
+  </section>
+
+  <dialog id="modal"><button class="close" type="button">×</button><h2 id="modalTitle">Выберите дату</h2><div class="calendar"><button>12</button><button>13</button><button>14</button><button>15</button><button>16</button><button>17</button><button>18</button></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
